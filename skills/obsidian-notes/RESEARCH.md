@@ -61,6 +61,13 @@ Testing (what proves the job was done):
 
 ## Findings
 
+### R-20261204-1 · 2026-12-04 · Practice track: markdown accessibility lint (alt text, heading order, link text) measured on Mark's docs; too few hits to add checks
+- Summary: github/awesome-copilot's markdown-accessibility instructions (MIT) rank three checks: images without alt text, skipped heading levels, and generic or bare-URL link text. Measured with a throwaway scanner over the tracked .md files of the 145 m4bwav repositories under Projects/Ai (6798 files, fences and inline code skipped). READMEs (244 files): 205 images, 0 without alt; 1115 links, 0 "here"/"click here"/"read more"; 3 skipped heading levels (three gmod READMEs, h1 to h3); 28 bare URLs in 19 files. All docs: 11 images without alt in 2 files (one comfyui-gen note, one artwright `<img>`); 191 skipped levels, mostly CHANGELOG and LEARNINGS files going h1 to h3 by template; 12637 bare URLs, nearly all source citations in RESEARCH files and notes, where a bare URL is the point. vault_lint.py has none of these checks, and adding them would flag citations and changelog templates far more than real faults. Revisit if image-heavy docs (galleries, walkthroughs) start shipping: an alt-text check is the one with a clean signal.
+- Track: practice
+- Sources: https://github.com/github/awesome-copilot/blob/main/instructions/markdown-accessibility.instructions.md
+- Magnitude: 0.1
+- applied: none (RESEARCH only)
+
 ### R-20261120-1 · 2026-11-20 · Obsidian 1.15.1 desktop public; link rules unchanged
 - Summary: 1.15.1 desktop public 2026-11-12. Fixes rare cases where links and backlinks did not update after a quick rename or delete; opening an unknown-type file from a note link now asks for confirmation; obsidian://new with heading= alone appends to that heading; CLI commands that take a moment now print output when scripted; CLI delete still moves to .trash. Still nothing on relative links inside moved notes or on following vault-to-outside links, so the skill's warnings stand. Tooling, practice, testing: nothing new.
 - Track: subject
