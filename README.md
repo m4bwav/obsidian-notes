@@ -28,11 +28,13 @@ python skills/obsidian-notes/scripts/test_vault_lint.py                        #
 python tests/test_repo.py                                                      # manifests, description cap, stdlib-only (runs in CI before every publish)
 ```
 
-Standard-library Python 3.9 or newer (`python` on Windows, `python3` on macOS and Linux); nothing to pip install. Obsidian does not need to be installed or running for the lint.
+Standard-library Python 3.9 or newer ([how to install](https://github.com/m4bwav/obsidian-notes/wiki/Install-Python); `python` on Windows, `python3` on macOS and Linux); nothing to pip install. Obsidian does not need to be installed or running for the lint ([installing Obsidian](https://github.com/m4bwav/obsidian-notes/wiki/Install-Obsidian) is optional).
 
 Safety on big folders: the walk skips `AppData`, `Application Data` and `Local Settings` unless you pass `--include-appdata`; on a user profile or a tree of more than 1,000 markdown files `--fix-index` and `--to-markdown-links` write nothing until you add `--yes`; files the script cannot read are skipped and listed instead of stopping the run.
 
 ## Install
+
+New to this? Start with [Getting started](https://github.com/m4bwav/obsidian-notes/wiki/Getting-Started).
 
 Clone the repo, then put `skills/obsidian-notes` where your agent looks for skills (a symlink or junction keeps it updatable with `git pull`):
 
