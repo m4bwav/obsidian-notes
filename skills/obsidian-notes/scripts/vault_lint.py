@@ -295,7 +295,10 @@ def resolve_wikilink(name, embed, by_base, by_name_any):
     low = base.lower()
     stem = low[:-3] if low.endswith(".md") else low
     ext = low.rsplit(".", 1)[1] if "." in low else ""
-    attachment = bool(ext) and ext != "md" and len(ext) <= 5 and ext.isalnum()
+    # A file with exactly this name (for example board.canvas) makes it an attachment link,
+    # whatever the extension length; otherwise only short alphanumeric extensions count.
+    exact = any(p.name.lower() == low for p in by_name_any.get(low, []))
+    attachment = bool(ext) and ext != "md" and (exact or (len(ext) <= 5 and ext.isalnum()))
     if embed or attachment:
         matches = by_name_any.get(low, []) or by_name_any.get(stem, [])
     else:
