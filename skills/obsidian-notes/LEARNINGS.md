@@ -6,6 +6,14 @@ Write an entry the moment a real signal happens: a user correction, the same err
 
 ## Active
 
+### L-011 · 2026-12-10 · Obsidian resolves `[[name.ext]]` for any existing file, so the extension length cannot decide what an attachment is (`long-extension-attachments`)
+- Trigger: failure in use, 2026-12-10: a lint of a vault with a `.canvas` file linked as `[[board.canvas]]` reported 1 broken wikilink; Obsidian opened the canvas from the same link
+- Hypothesis: the resolver guessed attachments from the extension shape (at most 5 alphanumeric letters) to keep dotted note names (`Release 1.2`) on the markdown path; `canvas` has 6 letters, so the link was looked up as a note
+- Rule: `resolve_wikilink()` treats the link as an attachment when a file with exactly that name exists, and falls back to the extension-shape rule otherwise; test case 15
+- Evidence: C-20261210-1
+- Scope: script:vault_lint
+- Status: active · helpful 1 · harmful 0 · last_confirmed 2026-12-10
+
 ### L-010 · 2026-10-13 · In a remote session the script is not on the user's machine; copy it to a scratch folder there and poll long runs (`remote-session-copy-and-poll`)
 - Trigger: Claude Desktop marketplace test, 2026-10-13: the chat ran in a cloud sandbox linked to the PC through Desktop Commander. The agent had to gzip and base64 `vault_lint.py`, decode it into `%TEMP%\obsidian-notes\` on the PC and check its sha256; then a foreground run on a 6,442-file tree passed the device's 60 s reply timeout and was rerun with `Start-Process -Wait` and output to a file
 - Hypothesis: the skill assumed the script and the notes share a filesystem, which is false for Desktop-with-linked-computer and Cowork sessions
