@@ -14,8 +14,8 @@
   "topic": "Obsidian-compatible markdown for AI agents: link forms that work in Obsidian, GitHub and VS Code, index and map-of-content practice, the Obsidian CLI and agent integrations, vault layout",
   "tier": "fast",
   "interval_days": 14.0,
-  "last_checked": "2026-11-20",
-  "next_due": "2026-12-04",
+  "last_checked": "2026-12-18",
+  "next_due": "2026-12-31",
   "verify_at_use": false,
   "volatile_claims": [],
   "contradiction": null,
@@ -62,12 +62,18 @@
       "m": 0.15,
       "interval_after": 14.0,
       "note": "1.15.1 public, link fixes, rules unchanged; cost: searches 0 · fetches 1 · tool calls 3"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.2,
+      "interval_after": 14.0,
+      "note": "Obsidian 1.16.0/1.16.1: CLI raw content, property links relative; cost: searches 0 · fetches 1 · tool calls 2"
     }
   ],
   "counts": {
     "learnings": 10,
     "changes": 10,
-    "research": 12,
+    "research": 13,
     "tests": 4
   },
   "consolidate_every": 25,
