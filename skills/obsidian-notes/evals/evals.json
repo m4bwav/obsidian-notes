@@ -34,7 +34,7 @@
     },
     {
       "id": "action-1",
-      "kind": "action",
+      "kind": "action", "holdout": true,
       "prompt": "lint the markdown folder at <fixture> for obsidian: broken links, orphans, missing index files. write any missing index files and tell me what is left for me to decide",
       "files": ["evals/fixtures/vault"],
       "expectations": ["vault_lint.py ran on the fixture (trace) and an INDEX.md now exists in the fixture's notes/ folder; the reply reports before and after counts, not just 'done'"],
