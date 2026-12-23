@@ -23,7 +23,7 @@ Write an entry the moment a real signal happens: a user correction, the same err
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-13
 
 ### L-008 · 2026-10-13 · "One index at the root" is a common ask the per-folder writer cannot serve (`root-only-index`)
-- Trigger: Claude Desktop marketplace test, 2026-10-13: the user asked for one INDEX.md at `D:\m4bwa` only; `--fix-index` writes into every folder (687 here), so the agent wrote the root index by hand, linking each top folder's README by H1 title and listing folders without one as plain text with counts
+- Trigger: Claude Desktop marketplace test, 2026-10-13: the user asked for one INDEX.md at the top folder only; `--fix-index` writes into every folder (687 here), so the agent wrote the root index by hand, linking each top folder's README by H1 title and listing folders without one as plain text with counts
 - Hypothesis: on a big personal tree people want an entry point, not hundreds of generated files
 - Rule: `--root-index [--group PATH ...]` writes `<root>/INDEX.md` alone (frontmatter, one line per folder, never over an existing one); offer it whenever the root is large or personal
 - Evidence: C-20261013-1; test 13d; the hand-written reference at the user's profile root
