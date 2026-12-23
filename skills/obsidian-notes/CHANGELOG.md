@@ -4,6 +4,11 @@ Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with
 
 Entry shape: `### C-YYYYMMDD-n · date · one-line summary`, then `because:` (IDs or "user request"), `files:` (file and section), and a sentence on what changed. Cite section headings, not line numbers.
 
+### C-20261210-1 · 2026-12-10 · A wikilink to an existing file with a long extension (`.canvas`) resolves; version 1.0.2
+- because: L-011 (a `[[board.canvas]]` link to an existing canvas was reported as a broken wikilink; Obsidian opens it)
+- files: scripts/vault_lint.py (`resolve_wikilink()`), scripts/test_vault_lint.py (case 15), both plugin.json files (1.0.2)
+- A wikilink whose name has a non-md extension now counts as an attachment link when a file with exactly that name exists, whatever the extension length. The old rule (an alphanumeric extension of at most 5 letters) still applies when no such file exists, so a missing `[[gone.canvas]]` is still broken and `[[Note.excalidraw]]` still resolves to `Note.excalidraw.md`. SKILL.md unchanged, so no eval run was needed.
+
 ### C-20261108-1 · 2026-11-08 · Any URI scheme is an external link, not only a fixed list; version 1.0.1
 - because: user request (paper notes linked to Zotero with `zotero://select/...` and `zotero://open-pdf/...` were reported as broken markdown links, three false positives on two notes)
 - files: scripts/vault_lint.py (`EXTERNAL` prefix tuple replaced by `URI_SCHEME_RE`, checked in `scan()` → `check_md_target`), scripts/test_vault_lint.py (case 14), both plugin.json files (1.0.1)

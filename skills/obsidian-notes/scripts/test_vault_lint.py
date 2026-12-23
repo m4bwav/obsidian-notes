@@ -430,6 +430,17 @@ def main():
         code, d = scan_json(z)
         check("a Windows drive path is still checked as a path", [x["target"] for x in d["broken_md_links"]] == ["C:/missing.md"], d["broken_md_links"])
 
+        # 15. An attachment with an extension longer than 5 letters ([[board.canvas]]) resolves when the file exists;
+        # a missing one stays broken; a dotted note name ([[Note.excalidraw]] -> Note.excalidraw.md) still resolves.
+        cv = tmp / "canvas"
+        write(cv / "README.md", "# Root\n\n[[board.canvas]] [[gone.canvas]] [[Note.excalidraw]]\n")
+        write(cv / "board.canvas", "{\"nodes\": [], \"edges\": []}\n")
+        write(cv / "Note.excalidraw.md", "# Note\n")
+        code, d = scan_json(cv)
+        check("a .canvas wikilink resolves, a missing one is broken, a dotted note name resolves",
+              [b["target"] for b in d["broken_wikilinks"]] == ["gone.canvas"] and d["ambiguous_wikilinks"] == [],
+              (d["broken_wikilinks"], d["ambiguous_wikilinks"]))
+
         # 10. The repo's own docs pass the lint (fixtures excluded).
         repo = HERE.parent.parent.parent
         code, d = scan_json(repo, "--exclude", "fixtures")
