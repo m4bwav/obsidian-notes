@@ -39,6 +39,7 @@ New to this? Start with [Getting started](https://github.com/m4bwav/obsidian-not
 Clone the repo, then put `skills/obsidian-notes` where your agent looks for skills (a symlink or junction keeps it updatable with `git pull`):
 
 - Claude Code: `~/.claude/skills/obsidian-notes` (every project) or `<repo>/.claude/skills/obsidian-notes` (one project); or add this repo as a marketplace (`/plugin marketplace add m4bwav/obsidian-notes`, then `/plugin install obsidian-notes@obsidian-notes`).
+- Google Antigravity: `agy plugin install https://github.com/m4bwav/obsidian-notes`.
 - GitHub Copilot CLI and VS Code Copilot: `~/.agents/skills/obsidian-notes` or `<repo>/.github/skills/obsidian-notes`.
 - Cursor: `<repo>/.cursor/skills/obsidian-notes`. Codex, OpenCode, Windsurf: `~/.agents/skills/obsidian-notes`.
 
